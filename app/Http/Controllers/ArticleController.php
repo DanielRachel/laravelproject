@@ -1,0 +1,66 @@
+<?php
+
+ 
+
+namespace App\Http\Controllers;
+
+ 
+
+use App\Models\Article;
+
+use Illuminate\Http\Request;
+
+ 
+
+class ArticleController extends Controller
+
+{
+
+    public function index()
+
+    {
+
+        $data = Article::latest()->paginate(5);
+
+ 
+
+        return view("articles.index", [
+
+            'articles' => $data,
+
+        ]);
+
+    }
+    public function add()
+    {
+        return view("articles.add");
+    }
+
+    public function create()
+    {
+        $article = new Article;
+        $article->title = request()->title;
+        $article->body = request()->body;
+        $article->category_id = request()->category_id;
+        $article->save();
+
+        return redirect("/articles");
+    }
+    public function delete(string $id)
+    {
+        $article = Article::find($id);
+        $article->delete();
+
+        return redirect("/")->with("info", "Article deleted");
+    }
+
+    public function detail(string $id)
+    {
+        $article = Article::find($id);
+
+        return view("articles.detail", [
+            'article' => $article,
+        ]);
+    }
+
+}
