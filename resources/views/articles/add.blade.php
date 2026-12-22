@@ -1,5 +1,12 @@
 <x-app-layout>
     <div class="container mx-auto max-w-lg mt-8">
+        @if($errors->any())
+            <div class="my-4 p-4 bg-yellow-700 text-white">
+                @foreach($errors->all() as $error)
+                    {{ $error }}
+                @endforeach
+            </div>
+        @endif
         <form action="{{ url("/articles/create") }}" method="post">
             <input type="text" placeholder="Title" name="title"
                 class="border-gray-300 rounded-md w-full mb-2 bg-gray-300">

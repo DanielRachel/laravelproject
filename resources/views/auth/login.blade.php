@@ -44,4 +44,5 @@
             </x-primary-button>
         </div>
     </form>
+    <a href="{{ url("/register") }}" class="text-gray-300 underline">Register</a>
 </x-guest-layout>

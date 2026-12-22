@@ -16,21 +16,23 @@
                 <div class="text-gray-600 dark:text-gray-400">
                     {{ $article->created_at->diffForHumans() }}
                 </div>
+                 <div class="text-gray-600 dark:text-gray-400">
+                     <strong class="text-green-200">{{ $article->user->name }}</strong>,
+                   <strong class="text-indigo-200">Category:</strong> {{ $article->category->name }},
+                    <strong class="text-indigo-200">Comment:</strong> {{ count($article->comments) }},
+                    <strong class="text-indigo-200">Created:</strong> {{ $article->created_at->diffForHumans() }}
+                </div>
                 <p class="mt-3">
                     {{ $article->body }}
                 </p>
 
                 <div class="mt-2 text-right">
-                    <a class="text-indigo-400"
+                    <a class="text-indigo-400 hover:text-indigo-100 hover:underline transition duration-150"
                         href="{{ url("/articles/detail/$article->id") }}">
                         View Detail
                     </a>
                 </div>
-                <div class="text-gray-600 dark:text-gray-400">
-                    Category: {{ $article->category->name }},
-                    Comment: {{ count($article->comments) }},
-                    {{ $article->created_at->diffForHumans() }}
-                </div>
+               
             </div>
         @endforeach
     </div>
